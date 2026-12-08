@@ -1,0 +1,110 @@
+/* biz-sites · base.css — общая основа всех шаблонов.
+   Цвета и шрифты задаются переменными в CSS сайта (site.css) или в config.js → theme. */
+*,*:before,*:after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-b);font-size:16px;line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}
+h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+input,select,textarea{font:inherit;color:inherit}
+.w{max-width:var(--maxw,1180px);margin:0 auto;padding:0 20px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* плашка демо */
+.demo-bar{background:#111;color:#e9e6df;font:13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:7px 14px}
+.demo-bar a{color:#ffd27a;white-space:nowrap}
+
+/* переключатель языка */
+.lang-switch{display:inline-flex;border:1px solid var(--line);border-radius:var(--r-s,6px);overflow:hidden;font-size:12px;font-weight:600;letter-spacing:.04em}
+.lang-switch button{padding:6px 9px;color:var(--mut)}
+.lang-switch button.on{background:var(--ink);color:var(--bg)}
+
+/* ===== калькулятор ===== */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:32px;align-items:start}
+.calc-fields{display:grid;gap:26px}
+.cf-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.cf-h b{font-family:var(--font-h);font-size:13px;color:var(--acc);letter-spacing:.06em}
+.cf-h span{font-weight:600;font-size:17px}
+.cf-h small{flex-basis:100%;color:var(--mut);font-size:13px;margin-left:0}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.opts.cols2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opt{position:relative;text-align:left;display:flex;flex-direction:column;gap:3px;padding:14px 14px 13px;border:1px solid var(--line);border-radius:var(--r,10px);background:var(--card);transition:border-color .15s,background .15s,box-shadow .15s;min-height:56px;-webkit-tap-highlight-color:transparent}
+.opt:hover{border-color:var(--mut)}
+.opt.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);background:var(--opt-on,var(--card))}
+.o-t{font-weight:600;font-size:15px;line-height:1.25}
+.o-s{font-size:12.5px;color:var(--mut);line-height:1.35}
+.o-pr{font-style:normal;font-size:13px;font-weight:600;color:var(--acc-text,var(--acc));margin-top:2px}
+.o-ic{font-style:normal;display:block;height:34px;margin-bottom:6px;color:var(--ink)}
+.o-ic svg{height:100%;width:auto}
+.opt.on .o-ic{color:var(--acc)}
+.o-sw{display:block;width:100%;height:34px;border-radius:calc(var(--r,10px) - 4px);margin-bottom:8px;border:1px solid rgba(0,0,0,.08)}
+.cf-multi .opt{padding-right:40px}
+.o-ck{position:absolute;right:12px;top:14px;width:20px;height:20px;border:1.5px solid var(--mut);border-radius:5px}
+.opt.on .o-ck{background:var(--acc);border-color:var(--acc)}
+.opt.on .o-ck:after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid var(--acc-ink,#fff);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.num{display:flex;align-items:center;gap:16px}
+.num input[type=range]{flex:1;accent-color:var(--acc);height:28px;min-width:0}
+.num-box{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:var(--r,10px);background:var(--card);padding:0 12px 0 4px}
+.num-box input{width:74px;border:0;background:transparent;padding:11px 6px;font-weight:700;font-size:17px;text-align:right;-moz-appearance:textfield}
+.num-box input::-webkit-inner-spin-button{-webkit-appearance:none}
+.num-box span{color:var(--mut);font-size:14px;white-space:nowrap}
+.txt{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:var(--r,10px);background:var(--card)}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.preset{padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:14px;font-weight:500}
+.preset.on{border-color:var(--acc);color:var(--acc-text,var(--acc))}
+
+.calc-sum{position:sticky;top:90px;border-radius:var(--r-l,16px);padding:26px;background:var(--sum-bg,var(--ink));color:var(--sum-ink,var(--bg))}
+.calc-sum .lbl{font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.calc-total{display:block;font-family:var(--font-h);font-size:clamp(30px,3.2vw,40px);line-height:1.1;margin:8px 0 16px;font-weight:var(--total-w,700);word-break:break-word}
+.calc-lines{list-style:none;display:grid;gap:8px;font-size:14px;border-top:1px solid rgba(127,127,127,.3);padding-top:14px;margin-bottom:16px}
+.calc-lines li{display:flex;justify-content:space-between;gap:12px}
+.calc-lines li span{opacity:.75}
+.calc-lines li b{font-weight:600;white-space:nowrap}
+.calc-note{font-size:12.5px;opacity:.7;margin-top:12px;line-height:1.45}
+.btn-wa{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:15px 18px;border-radius:var(--r,10px);background:#1fa855;color:#fff;font-weight:700;font-size:16px;text-decoration:none;transition:filter .15s}
+.btn-wa:hover{filter:brightness(1.08)}
+.btn-wa svg{width:20px;height:20px;flex:none}
+
+/* мобильная панель цены */
+.calc-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;align-items:center;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--bar-bg,var(--ink));color:var(--bar-ink,var(--bg));box-shadow:0 -6px 24px rgba(0,0,0,.18);transform:translateY(110%);transition:transform .25s}
+.calc-bar.show{transform:none}
+.calc-bar .t{flex:1;min-width:0;line-height:1.15}
+.calc-bar small{display:block;font-size:11px;opacity:.7;letter-spacing:.04em;text-transform:uppercase}
+.calc-bar b{font-family:var(--font-h);font-size:19px;white-space:nowrap}
+.calc-bar button{padding:11px 14px;border-radius:var(--r,10px);background:#1fa855;color:#fff;font-weight:700;font-size:14px;white-space:nowrap}
+
+/* плавающая кнопка WhatsApp */
+.wa-float{position:fixed;right:16px;bottom:18px;z-index:55;width:56px;height:56px;border-radius:50%;background:#1fa855;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.25);transition:transform .2s}
+.wa-float svg{width:28px;height:28px;fill:#fff}
+.wa-float:hover{transform:scale(1.06)}
+body.bar-on .wa-float{transform:translateY(-70px)}
+
+/* появление */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:960px){
+  .calc{grid-template-columns:1fr}
+  .calc-sum{position:static}
+  .calc-bar{display:flex}
+}
+@media (max-width:520px){
+  .opts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .opts.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .opts.cols3 .opt{padding:11px 9px 10px}
+  .cf-multi .opts.compact{grid-template-columns:1fr}
+  .opt{padding:12px 12px 11px}
+  .o-t{font-size:14.5px}
+  .num{gap:10px}
+}
+@media (max-width:360px){
+  .w{padding:0 14px}
+  .lang-switch button{padding:5px 6px;font-size:11px}
+  .hdr-in{gap:6px!important}
+  .hdr-r{gap:6px!important}
+  .menu-btn{width:34px!important}
+}

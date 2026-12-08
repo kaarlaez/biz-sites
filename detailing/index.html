@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LAKPOINT — детейлинг</title>
+<meta name="description" content="Детейлинг-центр: полировка, керамика, защитная плёнка, химчистка. Онлайн-конструктор услуг с ценой и запись через WhatsApp.">
+<meta property="og:title" content="Детейлинг — конструктор услуг с ценой">
+<meta property="og:image" content="img/hero.jpg">
+<meta name="theme-color" content="#0c0d0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230c0d0f'/%3E%3Cpath d='M14 44h36' stroke='%23d4ff3f' stroke-width='6'/%3E%3Ctext x='32' y='38' font-size='30' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_core/base.css">
+<link rel="stylesheet" href="site.css">
+<script src="config.js"></script>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="w hdr-in">
+    <a class="logo" href="#top"><span data-co="name">LAKPOINT</span><i>detailing</i></a>
+    <nav class="nav-links" id="nav">
+      <a href="#services" data-t="nav.services"></a>
+      <a href="#prices" data-t="nav.prices"></a>
+      <a href="#calc-s" data-t="nav.calc"></a>
+      <a href="#contacts" data-t="nav.contacts"></a>
+    </nav>
+    <div class="hdr-r">
+      <div class="lang-switch" role="group" aria-label="Язык"><button data-lang="ru">РУС</button><button data-lang="kk">ҚАЗ</button></div>
+      <a class="hdr-wa" data-wa="wa.hello"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span data-t="nav.wa"></span></a>
+      <button class="menu-btn" aria-controls="nav" aria-expanded="false" aria-label="Меню"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <img class="hero-bg" src="img/hero.jpg" srcset="img/hero-m.jpg 1000w, img/hero.jpg 2000w" sizes="100vw" alt="" fetchpriority="high">
+    <div class="w hero-in rv">
+      <p class="kicker" data-t="hero.kicker"></p>
+      <h1 data-t="hero.title"></h1>
+      <p class="lead" data-t="hero.text"></p>
+      <div class="acts">
+        <a class="btn" href="#calc-s"><span data-t="hero.calc"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+        <a class="btn line" data-wa="wa.hello"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span data-t="hero.wa"></span></a>
+      </div>
+    </div>
+    <div class="w hero-facts rv">
+      <div><b data-t="hero.f1"></b><span data-t="hero.f2"></span></div>
+      <div><b data-t="hero.f3"></b><span data-t="hero.f4"></span></div>
+      <div><b data-t="hero.f5"></b><span data-t="hero.f6"></span></div>
+    </div>
+  </section>
+
+  <section id="services" class="svc">
+    <div class="w">
+      <div class="sec-head rv"><p class="sec-k" data-t="svc.k"></p><h2 data-t="svc.title"></h2></div>
+      <div class="svc-grid" data-list="services"><template>
+        <article class="sv rv"><img src="{{img}}" alt="" loading="lazy"><div class="sv-t"><h3>{{title}}</h3><p>{{text}}</p><em data-from="{{key}}"></em></div></article>
+      </template></div>
+    </div>
+  </section>
+
+  <section class="ba">
+    <div class="w ba-grid">
+      <div class="rv">
+        <p class="sec-k" data-t="ba.k"></p>
+        <h2 data-t="ba.title"></h2>
+        <p class="fine" data-t="ba.note"></p>
+      </div>
+      <div class="ba-box rv" id="ba">
+        <img src="img/ba.jpg" alt="" loading="lazy">
+        <div class="ba-before"><img src="img/ba.jpg" alt="" loading="lazy"></div>
+        <span class="ba-l b" data-t="ba.before"></span><span class="ba-l a" data-t="ba.after"></span>
+        <div class="ba-handle"><i></i></div>
+        <input type="range" min="0" max="100" value="50" aria-label="До / после">
+      </div>
+    </div>
+  </section>
+
+  <section id="prices" class="prices">
+    <div class="w">
+      <div class="sec-head rv"><p class="sec-k" data-t="price.k"></p><h2 data-t="price.title"></h2></div>
+      <div class="ptable-wrap rv"><table class="ptable" id="ptable"></table></div>
+      <p class="fine" data-t="price.note"></p>
+    </div>
+  </section>
+
+  <section id="calc-s" class="calc-s">
+    <div class="w">
+      <div class="sec-head rv"><p class="sec-k" data-t="calc.k"></p><h2 data-t="calc.title"></h2><p class="lead2" data-t="calc.text"></p></div>
+      <div class="calc" id="calc">
+        <div class="calc-fields"></div>
+        <aside class="calc-sum">
+          <span class="lbl" data-t="calc.sum"></span>
+          <output class="calc-total" aria-live="polite">—</output>
+          <ul class="calc-lines"></ul>
+          <button type="button" class="btn-wa" data-calc-send><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span data-t="calc.send"></span></button>
+          <p class="calc-note" data-t="calc.note"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="w">
+      <div class="sec-head rv"><p class="sec-k" data-t="how.k"></p><h2 data-t="how.title"></h2></div>
+      <ol class="how-row" data-list="how"><template>
+        <li class="rv"><i>{{n}}</i><b>{{title}}</b><span>{{text}}</span></li>
+      </template></ol>
+    </div>
+  </section>
+
+  <section class="gal-s">
+    <div class="gal-row" data-list="gallery"><template><figure><img src="{{img}}" alt="" loading="lazy"></figure></template></div>
+    <div class="w"><p class="fine" data-t="gal.note"></p></div>
+  </section>
+
+  <section id="contacts" class="contacts">
+    <div class="w ct-grid">
+      <div class="rv">
+        <p class="sec-k" data-t="ct.k"></p>
+        <h2 data-t="ct.title"></h2>
+        <dl class="ct-list">
+          <div><dt data-t="ct.addr"></dt><dd data-co="address"></dd></div>
+          <div><dt data-t="ct.hours"></dt><dd data-co="hours"></dd></div>
+          <div><dt data-t="ct.phone"></dt><dd><a data-tel><span data-co="phoneText"></span></a></dd></div>
+        </dl>
+        <div class="ct-links"><a class="chip" data-link="twogis" data-t="ct.2gis"></a><a class="chip" data-link="instagram" data-t="ct.ig"></a></div>
+      </div>
+      <form class="ct-form rv" data-wa-form="f.intro">
+        <h3 data-t="ct.form"></h3>
+        <label><span data-t="f.name"></span><input data-q="f.name" required autocomplete="name"></label>
+        <label><span data-t="f.car"></span><input data-q="f.car" data-tph="f.car.ph" required></label>
+        <label><span data-t="f.svc"></span><input data-q="f.svc"></label>
+        <label><span data-t="f.date"></span><input type="date" data-q="f.date"></label>
+        <button class="btn-wa" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span data-t="f.send"></span></button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr"><div class="w ftr-in"><span>© <span data-co="year"></span> <span data-co="name"></span> · <span data-t="foot.rights"></span></span><a data-tel><span data-co="phoneText"></span></a></div></footer>
+
+<a class="wa-float" data-wa="wa.hello" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg></a>
+<div class="calc-bar" aria-hidden="true">
+  <div class="t"><small data-t="calc.sum"></small><b class="calc-mini-total">—</b></div>
+  <button type="button" data-calc-send data-t="calc.send.short"></button>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.24 8.24 0 0 1 8.24 8.25c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29Z"/></symbol></svg>
+
+<script>
+/* Таблица цен и «от …» в карточках строятся из того же прайса, что и калькулятор */
+window.afterRender = function (lang) {
+  var C = window.CONFIG, P = C.prices, f = C.calc.fields;
+  var cls = f[0].options, svc = f[1].options;
+  var rows = svc.map(function (o) { return [SITE.tr(o.label), P.services[o.id]]; });
+  rows.push([lang === 'kk' ? 'PPF пленка: алдыңғы бөлігі' : 'Плёнка PPF: передняя часть', P.services.ppfFront]);
+  rows.push([lang === 'kk' ? 'PPF пленка: бүкіл кузов' : 'Плёнка PPF: весь кузов', P.services.ppfFull]);
+  var h = '<thead><tr><th>' + SITE.T('price.svc') + '</th>' + cls.map(function (c) { return '<th>' + c.icon + '<span>' + SITE.tr(c.label) + '</span></th>'; }).join('') + '</tr></thead><tbody>';
+  h += rows.map(function (r) { return '<tr><td>' + r[0] + '</td>' + r[1].map(function (v) { return '<td>' + SITE.money(v) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody>';
+  document.getElementById('ptable').innerHTML = h;
+  document.querySelectorAll('[data-from]').forEach(function (el) {
+    var a = P.services[el.getAttribute('data-from')];
+    el.textContent = (lang === 'kk' ? '' : 'от ') + SITE.money(Math.min.apply(null, a)) + (lang === 'kk' ? '-ден бастап' : '');
+  });
+};
+/* слайдер «до / после» */
+window.afterInit = function () {
+  var box = document.getElementById('ba'); if (!box) return;
+  var r = box.querySelector('input'), b = box.querySelector('.ba-before'), hnd = box.querySelector('.ba-handle');
+  function set() { b.style.clipPath = 'inset(0 ' + (100 - r.value) + '% 0 0)'; hnd.style.left = r.value + '%'; }
+  r.addEventListener('input', set); set();
+};
+</script>
+<script src="../_core/core.js"></script>
+</body>
+</html>

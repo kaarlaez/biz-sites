@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KVADRAT — ремонт квартир</title>
+<meta name="description" content="Ремонт квартир под ключ: косметический, капитальный, дизайнерский. Онлайн-калькулятор стоимости и запись на бесплатный замер через WhatsApp.">
+<meta property="og:title" content="Ремонт квартир — калькулятор стоимости">
+<meta property="og:image" content="img/hero.jpg">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2314213a'/%3E%3Crect x='16' y='16' width='32' height='32' fill='none' stroke='%23f2b01e' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_core/base.css">
+<link rel="stylesheet" href="site.css">
+<script src="config.js"></script>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="w hdr-in">
+    <a class="logo" href="#top"><i aria-hidden="true"></i><span data-co="name">KVADRAT</span></a>
+    <nav class="nav-links" id="nav">
+      <a href="#types" data-t="nav.types"></a>
+      <a href="#calc-s" data-t="nav.calc"></a>
+      <a href="#works" data-t="nav.works"></a>
+      <a href="#prices" data-t="nav.prices"></a>
+      <a href="#contacts" data-t="nav.contacts"></a>
+    </nav>
+    <div class="hdr-r">
+      <a class="hdr-tel" data-tel><span data-co="phoneText"></span></a>
+      <div class="lang-switch" role="group" aria-label="Язык"><button data-lang="ru">РУС</button><button data-lang="kk">ҚАЗ</button></div>
+      <a class="hdr-wa" data-wa="wa.hello" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></a>
+      <button class="menu-btn" aria-controls="nav" aria-expanded="false" aria-label="Меню"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="w hero-grid">
+      <div class="hero-txt rv">
+        <p class="kicker" data-t="hero.kicker"></p>
+        <h1 data-t="hero.title"></h1>
+        <p class="lead" data-t="hero.text"></p>
+        <div class="acts">
+          <a class="btn" href="#calc-s" data-t="hero.calc"></a>
+          <a class="btn sec" data-wa="wa.hello"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span data-t="hero.wa"></span></a>
+        </div>
+      </div>
+      <div class="hero-img rv"><img src="img/hero.jpg" srcset="img/hero-m.jpg 1000w, img/hero.jpg 2000w" sizes="(max-width:960px) 100vw, 50vw" alt="" fetchpriority="high"></div>
+    </div>
+    <div class="w">
+      <ul class="trust rv">
+        <li><b data-t="t.1"></b><span data-t="t.1s"></span></li>
+        <li><b data-t="t.2"></b><span data-t="t.2s"></span></li>
+        <li><b data-t="t.3"></b><span data-t="t.3s"></span></li>
+        <li><b data-t="t.4"></b><span data-t="t.4s"></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="types" class="types">
+    <div class="w">
+      <div class="sec-head rv"><p class="sec-k" data-t="types.k"></p><h2 data-t="types.title"></h2></div>
+      <div class="tiers" data-list="types"><template>
+        <article class="tier rv">
+          <img src="{{img}}" alt="" loading="lazy">
+          <div class="tier-b">
+            <h3>{{title}}</h3>
+            <p class="tier-p"><b>{{price}}</b> <span data-t="types.per"></span></p>
+            <p>{{text}}</p>
+            <p class="tier-inc">{{inc}}</p>
+            <p class="tier-time">{{time}}</p>
+          </div>
+        </article>
+      </template></div>
+    </div>
+  </section>
+
+  <section id="calc-s" class="calc-s">
+    <div class="w">
+      <div class="sec-head rv"><p class="sec-k" data-t="calc.k"></p><h2 data-t="calc.title"></h2><p class="lead2" data-t="calc.text"></p></div>
+      <div class="calc" id="calc">
+        <div class="calc-fields"></div>
+        <aside class="calc-sum">
+          <span class="lbl" data-t="calc.sum"></span>
+          <output class="calc-total" aria-live="polite">—</output>
+          <ul class="calc-lines"></ul>
+          <button type="button" class="btn-wa" data-calc-send><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span data-t="calc.send"></span></button>
+          <p class="calc-note" data-t="calc.note"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="works" class="works">
+    <div class="w">
+      <div class="sec-head rv"><p class="sec-k" data-t="works.k"></p><h2 data-t="works.title"></h2></div>
+      <div class="pf" data-list="works"><template>
+        <figure class="rv"><img src="{{img}}" alt="{{cap}}" loading="lazy"><figcaption>{{cap}}</figcaption></figure>
+      </template></div>
+      <div class="ba rv">
+        <figure><img src="img/r-before.jpg" alt="" loading="lazy"><figcaption data-t="ba.before"></figcaption></figure>
+        <figure><img src="img/r-after.jpg" alt="" loading="lazy"><figcaption data-t="ba.after"></figcaption></figure>
+      </div>
+      <p class="fine" data-t="ba.note"></p>
+      <p class="fine" data-t="works.note"></p>
+    </div>
+  </section>
+
+  <section class="steps">
+    <div class="w">
+      <div class="sec-head rv"><p class="sec-k" data-t="steps.k"></p><h2 data-t="steps.title"></h2></div>
+      <ol class="tl" data-list="steps"><template>
+        <li class="rv"><i>{{n}}</i><div><b>{{title}}</b><span>{{text}}</span></div><em>{{time}}</em></li>
+      </template></ol>
+    </div>
+  </section>
+
+  <section id="prices" class="prices">
+    <div class="w two">
+      <div>
+        <div class="sec-head rv"><p class="sec-k" data-t="price.k"></p><h2 data-t="price.title"></h2></div>
+        <div class="plist rv" data-list="prices"><template>
+          <div class="pl"><span>{{item}}</span><i></i><b>{{price}}</b><small>/ {{unit}}</small></div>
+        </template></div>
+        <p class="fine" data-t="price.note"></p>
+      </div>
+      <div>
+        <div class="sec-head rv"><p class="sec-k" data-t="faq.k"></p><h2 data-t="faq.title"></h2></div>
+        <div class="faq" data-list="faq"><template>
+          <details class="rv"><summary>{{q}}</summary><p>{{a}}</p></details>
+        </template></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts" class="contacts">
+    <div class="w ct-grid">
+      <div class="rv">
+        <p class="sec-k" data-t="ct.k"></p>
+        <h2 data-t="ct.title"></h2>
+        <p class="lead2" data-t="ct.text"></p>
+        <dl class="ct-list">
+          <div><dt data-t="ct.addr"></dt><dd data-co="address"></dd></div>
+          <div><dt data-t="ct.hours"></dt><dd data-co="hours"></dd></div>
+          <div><dt data-t="ct.phone"></dt><dd><a data-tel><span data-co="phoneText"></span></a></dd></div>
+        </dl>
+        <div class="ct-links"><a class="chip" data-link="twogis" data-t="ct.2gis"></a><a class="chip" data-link="instagram" data-t="ct.ig"></a></div>
+      </div>
+      <form class="ct-form rv" data-wa-form="f.intro">
+        <label><span data-t="f.name"></span><input data-q="f.name" required autocomplete="name"></label>
+        <label><span data-t="f.addr"></span><input data-q="f.addr" required></label>
+        <div class="two-in">
+          <label><span data-t="f.area"></span><input data-q="f.area" inputmode="numeric"></label>
+          <label><span data-t="f.date"></span><input type="date" data-q="f.date"></label>
+        </div>
+        <button class="btn-wa" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span data-t="f.send"></span></button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr"><div class="w ftr-in"><span>© <span data-co="year"></span> <span data-co="name"></span> · <span data-t="foot.rights"></span></span><a data-tel><span data-co="phoneText"></span></a></div></footer>
+
+<a class="wa-float" data-wa="wa.hello" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg></a>
+<div class="calc-bar" aria-hidden="true">
+  <div class="t"><small data-t="calc.sum"></small><b class="calc-mini-total">—</b></div>
+  <button type="button" data-calc-send data-t="calc.send.short"></button>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.24 8.24 0 0 1 8.24 8.25c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29Z"/></symbol></svg>
+
+<script src="../_core/core.js"></script>
+</body>
+</html>
