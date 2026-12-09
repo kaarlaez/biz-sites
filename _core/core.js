@@ -15,7 +15,9 @@
   'use strict';
   var C = window.CONFIG;
   if (!C) { console.error('config.js не найден'); return; }
-  var LS_KEY = 'lang:' + (C.id || location.pathname);
+  // один ключ на все страницы: язык сохраняется при переходе витрина ↔ примеры
+  var LS_KEY = 'site-lang';
+  var EMPTY_MSG = { ru: 'Выберите хотя бы одну услугу', kk: 'Кемінде бір қызметті таңдаңыз' };
   var lang = pickLang();
   var calcState = null;
 
@@ -72,7 +74,10 @@
     root.querySelectorAll('[data-tel]').forEach(function (a) { a.href = 'tel:+' + String(C.company.phone).replace(/\D/g, ''); });
     root.querySelectorAll('[data-link]').forEach(function (a) {
       var u = C.company[a.getAttribute('data-link')];
-      if (u) { a.href = u; a.target = '_blank'; a.rel = 'noopener'; } else { a.style.display = 'none'; }
+      var demoT = a.getAttribute('data-demo-t');
+      if (u) { a.href = u; a.target = '_blank'; a.rel = 'noopener'; }
+      else if (C.demo && demoT) { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); a.textContent = T(demoT); } // в примере — подпись вместо ссылки
+      else { a.style.display = 'none'; }
     });
     document.documentElement.lang = lang === 'kk' ? 'kk' : 'ru';
     if (C.texts && C.texts['meta.title']) document.title = T('meta.title');
@@ -252,7 +257,31 @@
     }
     document.querySelectorAll('.calc-mini-total').forEach(function (el) { el.textContent = priceTxt; });
     box.__last = { res: res, priceTxt: priceTxt };
-    // доля видимых полей для мобильной панели
+    // пустой заказ (ничего не выбрано): кнопки отправки неактивны, видна подсказка
+    var empty = !!res.empty;
+    document.querySelectorAll('[data-calc-send]').forEach(function (b) { b.classList.toggle('is-off', empty); b.setAttribute('aria-disabled', empty); });
+    var warn = box.querySelector('.calc-warn');
+    if (!warn) { var btn = box.querySelector('.calc-sum [data-calc-send]'); warn = document.createElement('p'); warn.className = 'calc-warn'; warn.setAttribute('role', 'alert'); if (btn) btn.parentNode.insertBefore(warn, btn); }
+    warn.textContent = empty ? emptyMsg() : '';
+    warn.hidden = !empty;
+    if (!empty) box.querySelectorAll('.cf-err').forEach(function (x) { x.classList.remove('cf-err'); });
+  }
+
+  function emptyMsg() { return tr(C.calc.emptyMsg || EMPTY_MSG); }
+  // кнопка «Отправить»: при пустом заказе не открываем WhatsApp, а показываем, что выбрать
+  function sendCalc() {
+    var box = document.getElementById('calc');
+    if (box.__last && box.__last.res.empty) {
+      var f = box.querySelector('.cf-multi') || box.querySelector('.cf[data-f]');
+      if (f) {
+        f.classList.add('cf-err');
+        var m = f.querySelector('.cf-msg'); if (!m) { m = document.createElement('p'); m.className = 'cf-msg'; m.setAttribute('role', 'alert'); f.querySelector('.cf-h').appendChild(m); }
+        m.textContent = emptyMsg();
+        f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      return;
+    }
+    openWa(calcMessage());
   }
 
   function calcMessage() {
@@ -352,7 +381,7 @@
     render();
     initForms();
     stickyBar();
-    document.querySelectorAll('[data-calc-send]').forEach(function (b) { b.onclick = function () { openWa(calcMessage()); }; });
+    document.querySelectorAll('[data-calc-send]').forEach(function (b) { b.onclick = sendCalc; });
     document.querySelectorAll('[data-go-calc]').forEach(function (b) { b.onclick = function () { document.querySelector('.calc-sum').scrollIntoView({ behavior: 'smooth', block: 'center' }); }; });
     // мобильное меню
     var mb = document.querySelector('.menu-btn'), nav = document.querySelector('.nav-links');

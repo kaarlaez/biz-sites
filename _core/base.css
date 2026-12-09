@@ -67,6 +67,13 @@ input,select,textarea{font:inherit;color:inherit}
 .btn-wa{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:15px 18px;border-radius:var(--r,10px);background:#1fa855;color:#fff;font-weight:700;font-size:16px;text-decoration:none;transition:filter .15s}
 .btn-wa:hover{filter:brightness(1.08)}
 .btn-wa svg{width:20px;height:20px;flex:none}
+/* пустой заказ: кнопка неактивна, рядом подсказка */
+[data-calc-send].is-off{opacity:.45;filter:grayscale(.7);cursor:not-allowed}
+.calc-warn{margin:0 0 12px;padding:10px 12px;border-radius:var(--r-s,6px);background:rgba(240,160,32,.16);border-left:3px solid #f0a020;font-size:14px;font-weight:600}
+.cf-msg{flex-basis:100%;color:#e5484d;font-size:14px;font-weight:600}
+.cf-err .opts{border-radius:var(--r,10px);box-shadow:0 0 0 2px rgba(229,72,77,.55);transition:box-shadow .2s}
+/* ссылка-заглушка в примере (например, 2ГИС): не кликается */
+a[aria-disabled=true]{cursor:default;opacity:.7;border-style:dashed!important;pointer-events:none}
 
 /* мобильная панель цены */
 .calc-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;align-items:center;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--bar-bg,var(--ink));color:var(--bar-ink,var(--bg));box-shadow:0 -6px 24px rgba(0,0,0,.18);transform:translateY(110%);transition:transform .25s}
@@ -83,7 +90,7 @@ input,select,textarea{font:inherit;color:inherit}
 body.bar-on .wa-float{transform:translateY(-70px)}
 
 /* появление */
-.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv{opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
@@ -91,6 +98,8 @@ body.bar-on .wa-float{transform:translateY(-70px)}
   .calc{grid-template-columns:1fr}
   .calc-sum{position:static}
   .calc-bar{display:flex}
+  /* на телефоне в шапке уже есть кнопка WhatsApp — плавающая не нужна и перекрывает карточки */
+  .hdr ~ .wa-float{display:none}
 }
 @media (max-width:520px){
   .opts{grid-template-columns:repeat(2,minmax(0,1fr))}
