@@ -1,7 +1,7 @@
 /* Витрина: страница со всеми примерами. Контакты — ваши (продавца сайтов). */
 window.CONFIG = {
   id: 'hub',
-  company: { name: 'QADAM DIGITAL', phone: '77474344135', whatsapp: '77474344135', phoneText: '+7 747 434 41 35', year: '2026' },
+  company: { name: 'QADAM DIGITAL', phone: '77066316016', whatsapp: '77066316016', phoneText: '+7 706 631 60 16', year: '2026' },
   langs: ['ru', 'kk'],
   defaultLang: 'ru',
   texts: {
